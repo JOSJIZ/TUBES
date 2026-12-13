@@ -1,0 +1,302 @@
+CRITICAL - 2026-12-11 16:15:38 --> ErrorException: Class CodeIgniter\Session\Handlers\BaseHandler implementing SessionHandlerInterface is missing the create_sid() method which will be required in PHP 9.0
+[Method: GET, Route: /]
+in SYSTEMPATH/Session/Handlers/BaseHandler.php on line 26.
+ 1 SYSTEMPATH/Session/Handlers/BaseHandler.php(26): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Class CodeIgniter\\Session\\Handlers\\BaseHandler implementing SessionHandlerInterface is missing the create_sid() method which will be required in PHP 9.0', '/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Session/Handlers/BaseHandler.php', 26)
+ 2 SYSTEMPATH/Autoloader/Autoloader.php(338): include_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Session/Handlers/BaseHandler.php')
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(318): CodeIgniter\Autoloader\Autoloader->includeFile('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Session/Handlers/BaseHandler.php')
+ 4 SYSTEMPATH/Autoloader/Autoloader.php(294): CodeIgniter\Autoloader\Autoloader->loadInNamespace('CodeIgniter\\Session\\Handlers\\BaseHandler')
+ 5 SYSTEMPATH/Session/Handlers/FileHandler.php(23): CodeIgniter\Autoloader\Autoloader->loadClass('CodeIgniter\\Session\\Handlers\\BaseHandler')
+ 6 SYSTEMPATH/Autoloader/Autoloader.php(338): include_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Session/Handlers/FileHandler.php')
+ 7 SYSTEMPATH/Autoloader/Autoloader.php(318): CodeIgniter\Autoloader\Autoloader->includeFile('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Session/Handlers/FileHandler.php')
+ 8 SYSTEMPATH/Autoloader/Autoloader.php(294): CodeIgniter\Autoloader\Autoloader->loadInNamespace('CodeIgniter\\Session\\Handlers\\FileHandler')
+ 9 [internal function]: CodeIgniter\Autoloader\Autoloader->loadClass('CodeIgniter\\Session\\Handlers\\FileHandler')
+10 SYSTEMPATH/Config/Services.php(694): class_exists('CodeIgniter\\Session\\Handlers\\FileHandler')
+11 SYSTEMPATH/Config/BaseService.php(325): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+12 SYSTEMPATH/Config/BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic('session', [...])
+13 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', null)
+14 SYSTEMPATH/Config/BaseService.php(334): CodeIgniter\Config\Services::session()
+15 SYSTEMPATH/Config/BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic('session', [])
+16 SYSTEMPATH/Common.php(1095): CodeIgniter\Config\BaseService::get('session')
+17 APPPATH/Filters/AuthFilter.php(14): service('session')
+18 SYSTEMPATH/Filters/Filters.php(242): App\Filters\AuthFilter->before(Object(CodeIgniter\HTTP\IncomingRequest), null)
+19 SYSTEMPATH/Filters/Filters.php(222): CodeIgniter\Filters\Filters->runBefore([...])
+20 SYSTEMPATH/CodeIgniter.php(490): CodeIgniter\Filters\Filters->run('', 'before')
+21 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+22 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+23 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+24 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-11 16:34:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 16:40:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:03:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:03:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-11 17:03:39 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:218
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php(218): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'ruangkerja', 3306, '', 0)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/app/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(976): App\Controllers\Auth->login()
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(434): CodeIgniter\CodeIgniter->run()
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/rewrite.php(44): require_once('/Users/jesardia...')
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:255
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/app/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(976): App\Controllers\Auth->login()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/rewrite.php(44): require_once('/Users/jesardia...')
+#12 {main}
+CRITICAL - 2026-12-11 17:03:39 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: GET, Route: login]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `users`', [], false)
+ 3 SYSTEMPATH/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+ 4 APPPATH/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+ 5 SYSTEMPATH/CodeIgniter.php(976): App\Controllers\Auth->login()
+ 6 SYSTEMPATH/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 7 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH/rewrite.php(44): require_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php')
+DEBUG - 2026-12-11 17:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-11 17:03:40 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:218
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php(218): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'ruangkerja', 3306, '', 0)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/app/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(976): App\Controllers\Auth->login()
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(434): CodeIgniter\CodeIgniter->run()
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/rewrite.php(44): require_once('/Users/jesardia...')
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:255
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/app/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(976): App\Controllers\Auth->login()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/rewrite.php(44): require_once('/Users/jesardia...')
+#12 {main}
+CRITICAL - 2026-12-11 17:03:40 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: GET, Route: login]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `users`', [], false)
+ 3 SYSTEMPATH/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+ 4 APPPATH/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+ 5 SYSTEMPATH/CodeIgniter.php(976): App\Controllers\Auth->login()
+ 6 SYSTEMPATH/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 7 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH/rewrite.php(44): require_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php')
+DEBUG - 2026-12-11 17:05:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:05:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-11 17:05:59 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:218
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php(218): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'ruangkerja', 3306, '', 0)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/app/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(976): App\Controllers\Auth->login()
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(434): CodeIgniter\CodeIgniter->run()
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/rewrite.php(44): require_once('/Users/jesardia...')
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:255
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/app/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(976): App\Controllers\Auth->login()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/rewrite.php(44): require_once('/Users/jesardia...')
+#12 {main}
+CRITICAL - 2026-12-11 17:05:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: GET, Route: login]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1745): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `users`', [], false)
+ 3 SYSTEMPATH/Model.php(526): CodeIgniter\Database\BaseBuilder->countAllResults(true)
+ 4 APPPATH/Controllers/Auth.php(17): CodeIgniter\Model->countAllResults()
+ 5 SYSTEMPATH/CodeIgniter.php(976): App\Controllers\Auth->login()
+ 6 SYSTEMPATH/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 7 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH/rewrite.php(44): require_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php')
+ERROR - 2026-12-11 17:19:24 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:218
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php(218): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'ruangkerja', 3306, '', 0)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Console.php(45): CodeIgniter\CLI\Commands->run('migrate', Array)
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(461): CodeIgniter\CLI\Console->run()
+#13 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#14 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#15 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:255
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Console.php(45): CodeIgniter\CLI\Commands->run('migrate', Array)
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(461): CodeIgniter\CLI\Console->run()
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#13 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#14 {main}
+ERROR - 2026-12-11 17:20:47 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'ruangkerja' in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:218
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php(218): mysqli->real_connect('127.0.0.1', 'root', Object(SensitiveParameterValue), 'ruangkerja', 3306, '', 0)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Console.php(45): CodeIgniter\CLI\Commands->run('migrate', Array)
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(461): CodeIgniter\CLI\Console->run()
+#13 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#14 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#15 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'ruangkerja' in /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MySQLi/Connection.php:255
+Stack trace:
+#0 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#4 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Database/MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#7 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+#8 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Commands/Database/Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#9 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#10 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/CLI/Console.php(45): CodeIgniter\CLI\Commands->run('migrate', Array)
+#11 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(461): CodeIgniter\CLI\Console->run()
+#12 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/system/Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#13 /Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#14 {main}
+DEBUG - 2026-12-11 17:22:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-11 17:22:12 --> CodeIgniter\Exceptions\ConfigException: Invalid DBDriver name: "MySQL".
+[Method: GET, Route: login]
+in SYSTEMPATH/Database/Database.php on line 180.
+ 1 SYSTEMPATH/Database/Database.php(61): CodeIgniter\Database\Database->checkDbExtension('MySQL')
+ 2 SYSTEMPATH/Database/Config.php(78): CodeIgniter\Database\Database->load([...], 'default')
+ 3 SYSTEMPATH/Model.php(153): CodeIgniter\Database\Config::connect('default')
+ 4 APPPATH/Controllers/Auth.php(17): CodeIgniter\Model->__construct()
+ 5 SYSTEMPATH/CodeIgniter.php(976): App\Controllers\Auth->login()
+ 6 SYSTEMPATH/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 7 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH/rewrite.php(44): require_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php')
+DEBUG - 2026-12-11 17:22:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-11 17:22:13 --> CodeIgniter\Exceptions\ConfigException: Invalid DBDriver name: "MySQL".
+[Method: GET, Route: login]
+in SYSTEMPATH/Database/Database.php on line 180.
+ 1 SYSTEMPATH/Database/Database.php(61): CodeIgniter\Database\Database->checkDbExtension('MySQL')
+ 2 SYSTEMPATH/Database/Config.php(78): CodeIgniter\Database\Database->load([...], 'default')
+ 3 SYSTEMPATH/Model.php(153): CodeIgniter\Database\Config::connect('default')
+ 4 APPPATH/Controllers/Auth.php(17): CodeIgniter\Model->__construct()
+ 5 SYSTEMPATH/CodeIgniter.php(976): App\Controllers\Auth->login()
+ 6 SYSTEMPATH/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 7 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH/rewrite.php(44): require_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php')
+DEBUG - 2026-12-11 17:22:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:22:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-11 17:22:22 --> CodeIgniter\Exceptions\ConfigException: Invalid DBDriver name: "MySQL".
+[Method: GET, Route: login]
+in SYSTEMPATH/Database/Database.php on line 180.
+ 1 SYSTEMPATH/Database/Database.php(61): CodeIgniter\Database\Database->checkDbExtension('MySQL')
+ 2 SYSTEMPATH/Database/Config.php(78): CodeIgniter\Database\Database->load([...], 'default')
+ 3 SYSTEMPATH/Model.php(153): CodeIgniter\Database\Config::connect('default')
+ 4 APPPATH/Controllers/Auth.php(17): CodeIgniter\Model->__construct()
+ 5 SYSTEMPATH/CodeIgniter.php(976): App\Controllers\Auth->login()
+ 6 SYSTEMPATH/CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 7 SYSTEMPATH/CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH/rewrite.php(44): require_once('/Users/jesardianmuhammad/Library/Application Support/envkit/projects/Tubes/public/index.php')
+DEBUG - 2026-12-11 17:23:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:23:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-11 17:24:46 --> CSRF token verified.
+DEBUG - 2026-12-11 17:24:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-11 17:24:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
